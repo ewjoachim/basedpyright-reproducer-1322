@@ -1,0 +1,14 @@
+{
+    "files": {
+        "./main.py": [
+            {
+                "code": "reportAssignmentType",
+                "range": {
+                    "startColumn": 9,
+                    "endColumn": 16,
+                    "lineCount": 1
+                }
+            }
+        ]
+    }
+}
