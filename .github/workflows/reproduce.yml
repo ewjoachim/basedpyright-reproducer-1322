@@ -1,0 +1,24 @@
+name: Reproduce basedpyright bug
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install prek
+        run: uv tool install prek
+
+      - name: Install subproject dependencies
+        working-directory: subproject
+        run: uv sync
+
+      - name: Run basedpyright via prek
+        working-directory: subproject
+        run: prek run --all-files basedpyright
